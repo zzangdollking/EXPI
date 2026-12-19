@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import AnalyticsProvider from "@/components/AnalyticsProvider";
 import Header from "@/components/Header";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-surface">
+        <AnalyticsProvider />
         <Header />
         <main className="mx-auto w-full max-w-3xl px-4 pb-24 pt-8 sm:px-6 sm:pt-12">
           {children}

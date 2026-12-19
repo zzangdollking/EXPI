@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CompetencyEditor from "@/components/CompetencyEditor";
 import StepIndicator from "@/components/StepIndicator";
+import { track } from "@/lib/analytics";
 import {
   clearDraft,
   emptyDraft,
@@ -64,6 +65,7 @@ export default function AnalyzePage() {
       );
       setMode(data.mode);
       setCompetencies(data.competencies);
+      track("Extract Competencies", { mode: data.mode, count: data.competencies.length });
     } catch (e) {
       setError(e instanceof Error ? e.message : "알 수 없는 오류가 발생했습니다.");
     } finally {
@@ -111,6 +113,11 @@ export default function AnalyzePage() {
       };
       addResult(result);
       clearDraft();
+      track("Run Match", {
+        mode: data.mode,
+        competencies: confirmed.length,
+        experiences: experiences.length,
+      });
       router.push(`/result/${result.id}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "알 수 없는 오류가 발생했습니다.");

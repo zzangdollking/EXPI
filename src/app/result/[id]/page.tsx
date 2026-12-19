@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import { useEffect } from "react";
 import LevelBadge from "@/components/LevelBadge";
 import StepIndicator from "@/components/StepIndicator";
+import TrackedLink from "@/components/TrackedLink";
+import { track } from "@/lib/analytics";
 import { useResults } from "@/lib/storage";
 
 export default function ResultPage() {
@@ -11,9 +14,17 @@ export default function ResultPage() {
   const router = useRouter();
   const { results, ready, remove } = useResults();
 
+  const result = results.find((r) => r.id === id);
+  const found = Boolean(result);
+
+  useEffect(() => {
+    if (ready && found) track("View Result", { mode: result!.mode });
+    // 결과를 처음 확인한 시점에 한 번만 보낸다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, found, id]);
+
   if (!ready) return null;
 
-  const result = results.find((r) => r.id === id);
   if (!result) {
     return (
       <div className="card text-center">
@@ -142,6 +153,7 @@ export default function ResultPage() {
           className="btn-ghost"
           onClick={() => {
             if (window.confirm("이 분석 결과를 삭제할까요?")) {
+              track("Delete Result");
               remove(result.id);
               router.push("/analyze");
             }
@@ -153,9 +165,9 @@ export default function ResultPage() {
           <Link href="/experiences" className="btn-secondary">
             경험 수정
           </Link>
-          <Link href="/analyze" className="btn-primary">
+          <TrackedLink event="Click Analyze Another" href="/analyze" className="btn-primary">
             다른 기업 분석하기
-          </Link>
+          </TrackedLink>
         </div>
       </div>
     </div>

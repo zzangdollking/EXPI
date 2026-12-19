@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import ExperienceForm from "@/components/ExperienceForm";
 import StepIndicator from "@/components/StepIndicator";
+import TrackedLink from "@/components/TrackedLink";
+import { track } from "@/lib/analytics";
 import { useExperiences } from "@/lib/storage";
 
 export default function ExperiencesPage() {
@@ -19,7 +20,13 @@ export default function ExperiencesPage() {
         상황, 내가 한 일, 결과를 2~3문장으로 짧게 적어 주세요. 저장하면 이 브라우저에 보관돼요.
       </p>
 
-      <ExperienceForm submitLabel="경험 저장" onSubmit={add} />
+      <ExperienceForm
+        submitLabel="경험 저장"
+        onSubmit={(v) => {
+          add(v);
+          track("Save Experience", { tag: v.tag, total: experiences.length + 1 });
+        }}
+      />
 
       <section className="mt-8" aria-label="저장된 경험">
         <h2 className="mb-3 text-sm font-medium text-muted">
@@ -78,9 +85,9 @@ export default function ExperiencesPage() {
 
       <div className="mt-10 flex justify-end">
         {ready && experiences.length > 0 ? (
-          <Link href="/analyze" className="btn-primary">
+          <TrackedLink event="Click Go Analyze" href="/analyze" className="btn-primary">
             다음: 기업 공고 분석
-          </Link>
+          </TrackedLink>
         ) : (
           <button className="btn-primary" disabled>
             경험을 1개 이상 저장해 주세요

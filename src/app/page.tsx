@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TrackedLink from "@/components/TrackedLink";
 
 const FEATURES = [
   {
@@ -32,9 +32,13 @@ export default function HomePage() {
           경험 몇 줄과 채용 공고 하나면 됩니다. 5분 안에 어떤 경험을 내세울지 정리해 보세요.
         </p>
         <div className="mt-8 flex justify-center">
-          <Link href="/experiences" className="btn-primary px-6 py-3 text-base">
+          <TrackedLink
+            event="Click Start"
+            href="/experiences"
+            className="btn-primary px-6 py-3 text-base"
+          >
             시작하기
-          </Link>
+          </TrackedLink>
         </div>
       </section>
 
